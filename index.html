@@ -1,1 +1,106 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DealHunter — Les meilleures offres</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090d16;color:white;font-family:Arial,sans-serif}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #20283a}
+.logo{font-size:25px;font-weight:bold;color:#55e6a5}
+nav a{color:#bbb;text-decoration:none;margin-left:20px}
+.hero{text-align:center;padding:85px 20px 55px}
+.hero h1{font-size:clamp(35px,6vw,65px);margin-bottom:18px}
+.hero h1 span{color:#55e6a5}
+.hero p{color:#9ba6b8;font-size:17px}
+.search{margin:30px auto;max-width:570px;display:flex;background:#151d2b;padding:7px;border-radius:12px}
+.search input{flex:1;min-width:0;background:none;border:0;color:white;padding:13px;outline:none}
+button{background:#55e6a5;border:0;padding:13px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:20px}
+.section-title{display:flex;justify-content:space-between;margin:35px 0 20px}
+.section-title p{color:#55e6a5}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#151d2b;border:1px solid #263247;border-radius:15px;overflow:hidden;padding:15px;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#55e6a5}
+.product-img{height:150px;background:#202b3d;border-radius:10px;display:grid;place-items:center;font-size:65px}
+.card h3{margin:15px 0 8px}
+.price{font-size:23px;color:#55e6a5;font-weight:bold}
+.old{color:#788397;text-decoration:line-through;margin-left:8px;font-size:14px}
+.card button{width:100%;margin-top:15px}
+footer{text-align:center;padding:40px;color:#788397}
+.empty{text-align:center;color:#9ba6b8;padding:40px;display:none}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚡ DealHunter</div>
+<nav><a href="#">Accueil</a><a href="#offres">Offres</a><a href="#favoris">Favoris</a></nav>
+</header>
+
+<section class="hero">
+<h1>Chasse les meilleurs <span>deals.</span></h1>
+<p>Les bonnes affaires, au même endroit.</p>
+<div class="search">
+<input id="search" placeholder="Rechercher un produit...">
+<button onclick="filterProducts()">Rechercher</button>
+</div>
+</section>
+
+<main>
+<div class="section-title" id="offres">
+<h2>🔥 Offres populaires</h2>
+<p>Notre sélection</p>
+</div>
+<div class="products" id="products"></div>
+<p class="empty" id="empty">Aucun produit trouvé.</p>
+<div class="section-title" id="favoris"><h2>❤️ Mes favoris</h2></div>
+<div class="products" id="favorites"></div>
+</main>
+
+<footer>© 2026 DealHunter — Tous droits réservés</footer>
+
+<script>
+const items=[
+{name:"Casque gaming",price:39.99,old:59.99,icon:"🎧"},
+{name:"Clavier mécanique",price:49.99,old:79.99,icon:"⌨️"},
+{name:"Souris gaming",price:19.99,old:34.99,icon:"🖱️"},
+{name:"Écouteurs Bluetooth",price:24.99,old:39.99,icon:"🎵"},
+{name:"Enceinte Bluetooth",price:29.99,old:49.99,icon:"🔊"},
+{name:"Montre connectée",price:34.99,old:54.99,icon:"⌚"}
+];
+let favorites=[];
+function render(list,target,showFavorite=true){
+document.getElementById(target).innerHTML=list.map((p)=>`
+<div class="card">
+<div class="product-img">${p.icon}</div>
+<h3>${p.name}</h3>
+<div class="price">${p.price.toFixed(2)} € <span class="old">${p.old.toFixed(2)} €</span></div>
+<button onclick="toggleFavorite('${p.name}')">
+${favorites.includes(p.name)?"❤️ Retirer des favoris":"♡ Ajouter aux favoris"}
+</button>
+</div>`).join("");
+}
+function toggleFavorite(name){
+favorites=favorites.includes(name)?favorites.filter(x=>x!==name):[...favorites,name];
+update();
+}
+function update(){
+render(items,"products");
+render(items.filter(p=>favorites.includes(p.name)),"favorites");
+}
+function filterProducts(){
+const q=document.getElementById("search").value.toLowerCase();
+const results=items.filter(p=>p.name.toLowerCase().includes(q));
+render(results,"products");
+document.getElementById("empty").style.display=results.length?"none":"block";
+}
+document.getElementById("search").addEventListener("keydown",e=>{
+if(e.key==="Enter")filterProducts();
+});
+update();
+</script>
+</body>
+</html>
+
