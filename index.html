@@ -4,102 +4,209 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DealHunter — Les meilleures offres</title>
+<title>DealHunter — Trouve les meilleurs deals</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#080b12;
+  --panel:#111724;
+  --green:#58f0a7;
+  --muted:#929caf;
+  --border:#202a3a;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#090d16;color:white;font-family:Arial,sans-serif}
-header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #20283a}
-.logo{font-size:25px;font-weight:bold;color:#55e6a5}
-nav a{color:#bbb;text-decoration:none;margin-left:20px}
-.hero{text-align:center;padding:85px 20px 55px}
-.hero h1{font-size:clamp(35px,6vw,65px);margin-bottom:18px}
-.hero h1 span{color:#55e6a5}
-.hero p{color:#9ba6b8;font-size:17px}
-.search{margin:30px auto;max-width:570px;display:flex;background:#151d2b;padding:7px;border-radius:12px}
-.search input{flex:1;min-width:0;background:none;border:0;color:white;padding:13px;outline:none}
-button{background:#55e6a5;border:0;padding:13px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
-main{max-width:1100px;margin:auto;padding:20px}
-.section-title{display:flex;justify-content:space-between;margin:35px 0 20px}
-.section-title p{color:#55e6a5}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#151d2b;border:1px solid #263247;border-radius:15px;overflow:hidden;padding:15px;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:#55e6a5}
-.product-img{height:150px;background:#202b3d;border-radius:10px;display:grid;place-items:center;font-size:65px}
-.card h3{margin:15px 0 8px}
-.price{font-size:23px;color:#55e6a5;font-weight:bold}
-.old{color:#788397;text-decoration:line-through;margin-left:8px;font-size:14px}
-.card button{width:100%;margin-top:15px}
-footer{text-align:center;padding:40px;color:#788397}
-.empty{text-align:center;color:#9ba6b8;padding:40px;display:none}
+body{background:var(--bg);color:#fff;font-family:Inter,Arial,sans-serif}
+header{
+  height:76px;padding:0 7%;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:#080b12ed;backdrop-filter:blur(15px);z-index:10
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--green)}
+nav{display:flex;gap:25px}
+nav a{color:#aab3c3;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--green)}
+.header-right{display:flex;align-items:center;gap:12px}
+.fav-link{border:1px solid var(--border);padding:10px 15px;border-radius:10px;color:white;text-decoration:none;font-size:13px}
+.hero{padding:90px 20px 60px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#153a2a55,transparent 65%)}
+.tag{color:var(--green);font-size:12px;font-weight:700;letter-spacing:2px}
+.hero h1{font-size:clamp(38px,7vw,72px);font-weight:900;letter-spacing:-3px;margin:20px 0}
+.hero h1 span{color:var(--green)}
+.hero p{color:var(--muted);font-size:15px;line-height:1.7}
+.search{display:flex;max-width:570px;margin:30px auto 0;background:#141d2a;border:1px solid #293648;border-radius:13px;padding:6px}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:white;padding:13px;font-size:14px}
+button{cursor:pointer;font-family:inherit}
+.search button,.primary{background:var(--green);color:#07130c;border:0;border-radius:9px;padding:13px 20px;font-weight:800}
+.stats{display:flex;justify-content:center;gap:45px;margin-top:35px}
+.stat strong{font-size:20px;display:block}
+.stat small{color:var(--muted);font-size:11px}
+main{max-width:1200px;margin:auto;padding:35px 22px 80px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0}
+.section-head h2{font-size:22px;letter-spacing:-.7px}
+.section-head p{font-size:12px;color:var(--muted)}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:5px 0 15px}
+.cat{white-space:nowrap;background:#111724;color:#aab3c3;border:1px solid var(--border);padding:11px 17px;border-radius:10px;font-size:12px}
+.cat.active,.cat:hover{background:#153728;color:var(--green);border-color:#286b4d}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;overflow:hidden;transition:.25s;position:relative}
+.card:hover{transform:translateY(-5px);border-color:#397e5c}
+.photo{height:190px;background:#1a2331;position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .photo img{transform:scale(1.06)}
+.discount{position:absolute;top:12px;left:12px;background:var(--green);color:#07130c;padding:6px 9px;border-radius:6px;font-size:11px;font-weight:900}
+.heart{position:absolute;top:10px;right:10px;background:#080b12cc;border:1px solid #ffffff30;color:white;width:34px;height:34px;border-radius:50%;font-size:17px}
+.heart.selected{color:#ff6381}
+.info{padding:15px}
+.category-label{font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:1px}
+.info h3{font-size:14px;margin:9px 0 13px}
+.price{font-size:21px;font-weight:900;color:var(--green)}
+.old{font-size:12px;color:#778196;text-decoration:line-through;margin-left:7px}
+.saving{font-size:11px;color:var(--muted);margin-top:5px}
+.buy{display:block;width:100%;margin-top:15px;padding:11px;border:1px solid #315c49;border-radius:8px;color:var(--green);background:#143023;font-size:12px;font-weight:700}
+.buy:hover{background:var(--green);color:#07130c}
+.empty{display:none;text-align:center;color:var(--muted);padding:45px}
+.notice{color:#778196;font-size:11px;margin-top:25px;line-height:1.7}
+footer{border-top:1px solid var(--border);padding:35px 20px;text-align:center;color:#778196;font-size:12px}
+footer span{color:var(--green)}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){
+header{padding:0 15px;height:65px}
+nav{display:none}
+.hero{padding:65px 15px 40px}
+.hero h1{letter-spacing:-2px}
+.stats{gap:20px}
+main{padding:25px 13px 60px}
+.products{gap:10px}
+.photo{height:135px}
+.info{padding:11px}
+.info h3{font-size:12px}
+.price{font-size:17px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">⚡ DealHunter</div>
-<nav><a href="#">Accueil</a><a href="#offres">Offres</a><a href="#favoris">Favoris</a></nav>
+  <div class="logo">⚡ Deal<span>Hunter</span></div>
+  <nav>
+    <a href="#">Accueil</a>
+    <a href="#offres">Découvrir</a>
+    <a href="#categories">Catégories</a>
+  </nav>
+  <div class="header-right">
+    <a href="#favoris" class="fav-link">♡ Favoris <span id="favCount">0</span></a>
+  </div>
 </header>
 
 <section class="hero">
-<h1>Chasse les meilleurs <span>deals.</span></h1>
-<p>Les bonnes affaires, au même endroit.</p>
-<div class="search">
-<input id="search" placeholder="Rechercher un produit...">
-<button onclick="filterProducts()">Rechercher</button>
-</div>
+  <div class="tag">⚡ LA CHASSE AUX BONNES AFFAIRES</div>
+  <h1>Les meilleurs deals.<br><span>Au même endroit.</span></h1>
+  <p>Découvre des produits sélectionnés et repère les économies.</p>
+  <div class="search">
+    <input id="search" placeholder="Rechercher un produit..." oninput="render()">
+    <button onclick="render()">Rechercher</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>100%</strong><small>Gratuit</small></div>
+    <div class="stat"><strong>24/7</strong><small>Accessible</small></div>
+    <div class="stat"><strong>⚡</strong><small>Simple et rapide</small></div>
+  </div>
 </section>
 
 <main>
-<div class="section-title" id="offres">
-<h2>🔥 Offres populaires</h2>
-<p>Notre sélection</p>
-</div>
-<div class="products" id="products"></div>
-<p class="empty" id="empty">Aucun produit trouvé.</p>
-<div class="section-title" id="favoris"><h2>❤️ Mes favoris</h2></div>
-<div class="products" id="favorites"></div>
+  <div class="section-head" id="categories">
+    <h2>Explorer les catégories</h2>
+  </div>
+  <div class="categories">
+    <button class="cat active" onclick="setCategory('Tous',this)">✨ Tout</button>
+    <button class="cat" onclick="setCategory('Gaming',this)">🎮 Gaming</button>
+    <button class="cat" onclick="setCategory('High-tech',this)">💻 High-tech</button>
+    <button class="cat" onclick="setCategory('Audio',this)">🎧 Audio</button>
+    <button class="cat" onclick="setCategory('Accessoires',this)">⌚ Accessoires</button>
+  </div>
+
+  <div class="section-head" id="offres">
+    <h2>🔥 Deals à découvrir</h2>
+    <p id="resultCount">6 produits</p>
+  </div>
+
+  <div class="products" id="products"></div>
+  <div class="empty" id="empty">Aucun produit trouvé. Essaie une autre recherche.</div>
+
+  <div class="section-head" id="favoris" style="margin-top:65px">
+    <h2>❤️ Mes favoris</h2>
+    <p>Enregistrés sur ton appareil</p>
+  </div>
+  <div class="products" id="favorites"></div>
+  <p class="notice">Les produits, prix et réductions affichés sont des exemples de démonstration. Ils ne correspondent pas à des offres commerciales vérifiées en temps réel.</p>
 </main>
 
-<footer>© 2026 DealHunter — Tous droits réservés</footer>
+<footer>
+  <div class="logo">⚡ Deal<span>Hunter</span></div>
+  <p style="margin-top:12px">© 2026 DealHunter. Tous droits réservés.</p>
+</footer>
 
 <script>
 const items=[
-{name:"Casque gaming",price:39.99,old:59.99,icon:"🎧"},
-{name:"Clavier mécanique",price:49.99,old:79.99,icon:"⌨️"},
-{name:"Souris gaming",price:19.99,old:34.99,icon:"🖱️"},
-{name:"Écouteurs Bluetooth",price:24.99,old:39.99,icon:"🎵"},
-{name:"Enceinte Bluetooth",price:29.99,old:49.99,icon:"🔊"},
-{name:"Montre connectée",price:34.99,old:54.99,icon:"⌚"}
+ {id:1,name:"Casque Gaming Pro",category:"Gaming",price:39.99,old:69.99,icon:"🎧",img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600"},
+ {id:2,name:"Clavier mécanique",category:"Gaming",price:49.99,old:89.99,icon:"⌨️",img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600"},
+ {id:3,name:"Souris sans fil",category:"Gaming",price:19.99,old:34.99,icon:"🖱️",img:"https://images.unsplash.com/photo-1527814050087-3793815479db?w=600"},
+ {id:4,name:"Montre connectée",category:"Accessoires",price:34.99,old:59.99,icon:"⌚",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
+ {id:5,name:"Enceinte Bluetooth",category:"Audio",price:29.99,old:49.99,icon:"🔊",img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600"},
+ {id:6,name:"Ordinateur portable",category:"High-tech",price:499.99,old:649.99,icon:"💻",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"},
+ {id:7,name:"Écouteurs Bluetooth",category:"Audio",price:24.99,old:39.99,icon:"🎵",img:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=600"},
+ {id:8,name:"Manette gaming",category:"Gaming",price:39.99,old:59.99,icon:"🎮",img:"https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=600"}
 ];
-let favorites=[];
-function render(list,target,showFavorite=true){
-document.getElementById(target).innerHTML=list.map((p)=>`
-<div class="card">
-<div class="product-img">${p.icon}</div>
-<h3>${p.name}</h3>
-<div class="price">${p.price.toFixed(2)} € <span class="old">${p.old.toFixed(2)} €</span></div>
-<button onclick="toggleFavorite('${p.name}')">
-${favorites.includes(p.name)?"❤️ Retirer des favoris":"♡ Ajouter aux favoris"}
-</button>
-</div>`).join("");
+
+let category="Tous";
+let favorites=JSON.parse(localStorage.getItem("dh_favorites")||"[]");
+
+function card(p){
+ const discount=Math.round((1-p.price/p.old)*100);
+ return `<article class="card">
+ <div class="photo">
+ <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.parentElement.innerHTML+='<span style=font-size:65px;position:absolute;inset:0;display:grid;place-items:center'>${p.icon}</span>'">
+ <span class="discount">-${discount}%</span>
+ <button class="heart ${favorites.includes(p.id)?'selected':''}" onclick="toggleFavorite(${p.id})">${favorites.includes(p.id)?'♥':'♡'}</button>
+ </div>
+ <div class="info">
+ <div class="category-label">${p.category}</div>
+ <h3>${p.name}</h3>
+ <div><span class="price">${p.price.toFixed(2)} €</span><span class="old">${p.old.toFixed(2)} €</span></div>
+ <div class="saving">Tu économises ${(p.old-p.price).toFixed(2)} €</div>
+ <button class="buy" onclick="alert('Offre de démonstration : aucun achat disponible pour le moment.')">Voir le deal ↗</button>
+ </div></article>`;
 }
-function toggleFavorite(name){
-favorites=favorites.includes(name)?favorites.filter(x=>x!==name):[...favorites,name];
-update();
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const filtered=items.filter(p=>
+ (category==="Tous"||p.category===category)&&
+ p.name.toLowerCase().includes(q)
+ );
+ document.getElementById("products").innerHTML=filtered.map(card).join("");
+ document.getElementById("empty").style.display=filtered.length?"none":"block";
+ document.getElementById("resultCount").textContent=filtered.length+" produits";
+ const favItems=items.filter(p=>favorites.includes(p.id));
+ document.getElementById("favorites").innerHTML=favItems.length?favItems.map(card).join(""):'<p style="color:#929caf;font-size:13px">Tu n’as pas encore de favoris.</p>';
+ document.getElementById("favCount").textContent=favorites.length;
 }
-function update(){
-render(items,"products");
-render(items.filter(p=>favorites.includes(p.name)),"favorites");
+
+function toggleFavorite(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ localStorage.setItem("dh_favorites",JSON.stringify(favorites));
+ render();
 }
-function filterProducts(){
-const q=document.getElementById("search").value.toLowerCase();
-const results=items.filter(p=>p.name.toLowerCase().includes(q));
-render(results,"products");
-document.getElementById("empty").style.display=results.length?"none":"block";
+
+function setCategory(value,btn){
+ category=value;
+ document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ render();
 }
-document.getElementById("search").addEventListener("keydown",e=>{
-if(e.key==="Enter")filterProducts();
-});
-update();
+
+render();
 </script>
 </body>
 </html>
